@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --eco-primary: #14532d;
+  --eco-primary-hover: #0f3f22;
+  --eco-secondary: #10b981;
+  --eco-accent: #d1fae5;
+  --eco-sage: #edf7f1;
+  --eco-bg: #f4faf6;
+  --eco-text: #17251e;
+  --eco-border: #d8eae0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background-color: var(--eco-bg);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(16, 185, 129, 0.14), transparent),
+    radial-gradient(ellipse 65% 40% at 85% 5%, rgba(13, 148, 136, 0.10), transparent);
+  color: var(--eco-text);
+}
+
+/* Subtle entrance animation */
+@keyframes ecoFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eco-enter {
+  animation: ecoFadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  background: var(--eco-primary);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid var(--eco-border);
+  border-radius: 1rem;
+  padding: 0;
+  background: #ffffff;
+  color: var(--eco-text);
+  box-shadow: 0 24px 48px -12px rgba(20, 83, 45, 0.18);
+}
+
+dialog::backdrop {
+  background-color: rgba(23, 37, 30, 0.48);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Popover toast support & transition-behavior */
+[popover].eco-toast {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  border: 1px solid var(--eco-border);
+  border-radius: 0.75rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    display 180ms ease;
+  transition-behavior: allow-discrete;
+}
+
+[popover].eco-toast:is(:popover-open, .\:popover-open) {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  [popover].eco-toast:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Mobile drawer dialog reset */
+dialog.eco-drawer {
+  inset: 0;
+  width: min(20rem, 84vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid var(--eco-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media print {
+  aside,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* Mobile-only layout & orientation adjustments (desktop/laptop unchanged) */
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  main,
+  header,
+  footer {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  main section,
+  main article,
+  footer div {
+    min-width: 0;
+  }
+
+  a,
+  p,
+  li,
+  code,
+  pre {
+    overflow-wrap: anywhere;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  .recharts-responsive-container {
+    max-width: 100% !important;
+  }
+
+  /* Prevent outer pie labels from clipping at 360-390px; legend & tap tooltip remain visible */
+  .recharts-pie-labels {
+    display: none;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main {
+    padding-inline: 0.875rem;
+    padding-block: 1.25rem;
+  }
+
+  dialog:modal:not(.eco-drawer) {
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+}
+
+/* Mobile landscape orientation support */
+@media (max-height: 500px) and (orientation: landscape) {
+  dialog.eco-drawer {
+    width: min(20rem, 70vw);
+    height: 100dvh;
+  }
+
+  dialog:modal:not(.eco-drawer) {
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+  }
+}

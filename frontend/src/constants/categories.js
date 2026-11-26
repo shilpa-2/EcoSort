@@ -1,0 +1,66 @@
+export const WASTE_CATEGORIES = [
+  {
+    name: "Cardboard",
+    recyclable: true,
+    color: "#2563EB",
+    bgLight: "bg-blue-50",
+    textDark: "text-blue-800",
+    borderLight: "border-blue-200",
+    shortDesc: "Corrugated boxes, cartons, and heavy paperboard packaging.",
+    binLabel: "Blue Paper & Cardboard Bin",
+  },
+  {
+    name: "Glass",
+    recyclable: true,
+    color: "#059669",
+    bgLight: "bg-emerald-50",
+    textDark: "text-emerald-800",
+    borderLight: "border-emerald-200",
+    shortDesc: "Bottles, jars, and food-grade silica glass containers.",
+    binLabel: "Green Glass Bin",
+  },
+  {
+    name: "Metal",
+    recyclable: true,
+    color: "#D97706",
+    bgLight: "bg-amber-50",
+    textDark: "text-amber-800",
+    borderLight: "border-amber-200",
+    shortDesc: "Aluminum beverage cans, tin/steel food cans, and clean foils.",
+    binLabel: "Yellow Metal & Can Bin",
+  },
+  {
+    name: "Paper",
+    recyclable: true,
+    color: "#0284C7",
+    bgLight: "bg-sky-50",
+    textDark: "text-sky-800",
+    borderLight: "border-sky-200",
+    shortDesc: "Office sheets, newspapers, magazines, and dry envelopes.",
+    binLabel: "Blue Paper Bin",
+  },
+  {
+    name: "Plastic",
+    recyclable: true,
+    color: "#0D9488",
+    bgLight: "bg-teal-50",
+    textDark: "text-teal-800",
+    borderLight: "border-teal-200",
+    shortDesc: "PET bottles (#1), HDPE jugs (#2), and rigid PP tubs (#5).",
+    binLabel: "Yellow Plastic Bin",
+  },
+  {
+    name: "Trash",
+    recyclable: false,
+    color: "#475569",
+    bgLight: "bg-slate-100",
+    textDark: "text-slate-800",
+    borderLight: "border-slate-300",
+    shortDesc: "Multi-layer wrappers, soiled items, and residual non-recyclables.",
+    binLabel: "Dark Gray Residual Bin",
+  },
+];
+
+export const CATEGORY_MAP = Object.fromEntries(
+  WASTE_CATEGORIES.map((c) => [c.name, c])
+);

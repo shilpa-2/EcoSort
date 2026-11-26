@@ -1,0 +1,39 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/venv/
+.venv/
+venv/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+
+# Build outputs & caches
+frontend/dist/
+dist/
+build/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+
+# Local runtime databases & uploaded temp files
+backend/database/*.db
+backend/database/*.sqlite*
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Raw dataset (downloadable via `python -m ml.dataset.download_trashnet`)
+ml/dataset/trashnet/
+ml/dataset/*.zip
+
+# Archives & OS files
+*.zip
+.DS_Store
+Thumbs.db
+*.log
