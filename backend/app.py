@@ -2,8 +2,16 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
+
+# Limit TensorFlow/OpenMP thread pools & encourage glibc heap trimming on constrained hosts (512 MB Render)
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "1")
+os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
+os.environ.setdefault("MALLOC_TRIM_THRESHOLD_", "100000")
 
 # Ensure project root is importable regardless of working directory
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

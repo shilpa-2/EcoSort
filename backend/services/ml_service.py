@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 from ml.config import CLASS_NAMES, MODEL_REGISTRY, RESULTS_DIR
-from ml.gradcam.gradcam import generate_gradcam
+from ml.gradcam.gradcam import find_last_conv_layer_name, generate_gradcam
 from ml.prediction.predictor import ModelNotConfiguredError, WastePredictor
 
 
@@ -39,7 +39,7 @@ class MLService:
             return {}
 
     def get_model_info(self) -> dict[str, Any]:
-        models = self.predictor.get_available_models(verify_load=True)
+        models = self.predictor.get_available_models(verify_load=False)
         measured = self._load_measured_metrics()
 
         best_acc = -1.0
@@ -178,12 +178,20 @@ class MLService:
                 "reason": str(exc),
             }
 
+        target_layer_name = find_last_conv_layer_name(model)
+        cached_grad_model = (
+            self.predictor.get_or_build_grad_model(resolved_id, target_layer_name)
+            if target_layer_name
+            else None
+        )
+
         result = generate_gradcam(
             model=model,
             image_rgb=image_rgb,
             preprocessing_mode=meta["preprocessing"],
             class_index=class_index,
             alpha=alpha,
+            grad_model=cached_grad_model,
         )
         result["model_id"] = resolved_id
         result["model_name"] = meta["name"]

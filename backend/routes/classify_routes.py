@@ -16,11 +16,14 @@ def _extract_uploaded_image():
         raise ImageValidationError("No image file selected.")
     file_bytes = file_storage.read()
     max_bytes = current_app.config["MAX_CONTENT_LENGTH"]
-    return validate_and_decode_image(
-        file_bytes=file_bytes,
-        filename=file_storage.filename,
-        max_size_bytes=max_bytes,
-    )
+    try:
+        return validate_and_decode_image(
+            file_bytes=file_bytes,
+            filename=file_storage.filename,
+            max_size_bytes=max_bytes,
+        )
+    finally:
+        del file_bytes
 
 
 @classify_bp.post("/classify")
@@ -77,6 +80,8 @@ def classify_waste():
             class_index=prediction["predicted_index"],
             simulate=simulate,
         )
+
+    del rgb_array
 
     saved_record = db_manager.save_classification(
         {
@@ -137,5 +142,6 @@ def generate_gradcam_endpoint():
         simulate=simulate,
         alpha=alpha,
     )
+    del rgb_array
     status_code = 200 if result.get("available") else 422
     return jsonify(result), status_code

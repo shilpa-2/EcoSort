@@ -113,6 +113,50 @@ VITE_API_BASE_URL=http://localhost:5001/api
 
 ---
 
+## Production Deployment (Render + Vercel)
+
+The backend runs TensorFlow and needs more memory than a typical free web-service
+instance provides. The included [`render.yaml`](./render.yaml) uses Render's
+Starter plan, MongoDB Atlas for persistent history, and one Gunicorn worker.
+The frontend is deployed separately to Vercel.
+
+1. **Create a MongoDB Atlas database.** Create a database user and copy its
+   connection string. In Atlas Network Access, allow connections from Render.
+   If your Render plan does not provide fixed outbound IPs, Atlas may require
+   `0.0.0.0/0`; use a strong database password and restrict access further if
+   your hosting plan supports fixed IPs.
+2. **Deploy the API to Render.** Push this repository to GitHub, then in Render
+   choose **New → Blueprint** and select the repository. Render reads
+   `render.yaml`. Enter the Atlas connection string for `MONGODB_URI`. Set
+   `CORS_ORIGINS` to a temporary value if prompted; you will replace it with
+   your Vercel and custom-domain origins after creating the frontend.
+3. **Deploy the frontend to Vercel.** Import the same repository and set the
+   project **Root Directory** to `frontend`. Add this environment variable:
+   `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api`
+   (replace the hostname with the Render service URL). Deploy the project.
+   The included [`frontend/vercel.json`](./frontend/vercel.json) routes page
+   refreshes back to the React app.
+4. **Connect your custom domain.** Add it in Vercel's project settings and
+   follow Vercel's DNS instructions. Wait for the domain to become active.
+5. **Set production CORS origins in Render.** In the API service's Environment
+   settings, set `CORS_ORIGINS` to the exact frontend origins, comma-separated,
+   including `https://` (for example
+   `https://your-project.vercel.app,https://www.example.com,https://example.com`).
+   Save the change and let Render redeploy.
+6. **Verify the deployment.** Open
+   `https://<your-render-service>.onrender.com/api/health`. Check that it
+   returns `"status": "ok"`, `"database": {"backend": "mongodb", ...}`, and
+   `"model_available": true`. Then test image classification from the frontend.
+
+`MONGODB_URI` and `CORS_ORIGINS` are intentionally not committed; configure
+them in Render's environment settings. Do not put database credentials in
+Vercel or in a checked-in `.env` file. Frontend environment changes require a
+new Vercel deployment. If the health response reports SQLite instead of
+MongoDB, correct the Atlas URI/network access before relying on classification
+history, since Render's local filesystem is not persistent by default.
+
+---
+
 ## Dataset Setup & Model Training (TrashNet)
 
 1. **Download and verify the TrashNet dataset**:

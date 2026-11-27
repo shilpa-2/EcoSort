@@ -51,3 +51,16 @@ MODEL_REGISTRY = {
         "description": "Lightweight 5-block depthwise-separable CNN with BatchNorm, L2 regularization, and balanced class weights.",
     },
 }
+
+
+def resolve_model_file(model_id: str, saved_models_dir: Path = SAVED_MODELS_DIR) -> Path | None:
+    """Find the saved .keras or .h5 artifact for a model_id without importing TensorFlow."""
+    meta = MODEL_REGISTRY.get(model_id)
+    if not meta:
+        return None
+    candidates = [meta["filename"], *meta.get("legacy_filenames", [])]
+    for fname in candidates:
+        path = Path(saved_models_dir) / fname
+        if path.is_file():
+            return path
+    return None

@@ -53,13 +53,15 @@ def validate_and_decode_image(
             img = ImageOps.exif_transpose(img)
             if img.mode != "RGB":
                 img = img.convert("RGB")
+            # Downscale large phone/camera uploads in-place before numpy allocation
+            img.thumbnail((384, 384), Image.Resampling.LANCZOS)
             rgb_array = np.array(img, dtype=np.uint8)
 
-            thumb = img.copy()
-            thumb.thumbnail((240, 240), Image.Resampling.LANCZOS)
+            img.thumbnail((240, 240), Image.Resampling.LANCZOS)
             buf = io.BytesIO()
-            thumb.save(buf, format="JPEG", quality=82)
+            img.save(buf, format="JPEG", quality=82)
             thumb_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+            buf.close()
             thumbnail_data_url = f"data:image/jpeg;base64,{thumb_b64}"
     except ImageValidationError:
         raise
