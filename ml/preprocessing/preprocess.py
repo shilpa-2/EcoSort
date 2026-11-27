@@ -18,6 +18,7 @@ from ml.config import (
     CLASS_NAMES,
     DATASET_DIR,
     IMG_SIZE,
+    PROJECT_ROOT,
     RANDOM_SEED,
     RESULTS_DIR,
     SPLITS_FILE,
@@ -74,9 +75,14 @@ def validate_and_clean_dataset(
                 reason = f"corrupted: {exc}"
 
             if is_valid:
+                resolved = file_path.resolve()
+                try:
+                    portable_path = resolved.relative_to(PROJECT_ROOT).as_posix()
+                except ValueError:
+                    portable_path = resolved.as_posix()
                 valid_records.append(
                     {
-                        "filepath": str(file_path.resolve()),
+                        "filepath": portable_path,
                         "label": canonical_name,
                         "label_idx": idx,
                     }
@@ -152,6 +158,13 @@ def create_stratified_splits(
     return full_df
 
 
+def _resolve_split_filepath(raw_path: str) -> Path:
+    p = Path(raw_path)
+    if p.is_absolute():
+        return p
+    return (PROJECT_ROOT / p).resolve()
+
+
 def load_or_create_splits(
     dataset_dir: Path = DATASET_DIR,
     splits_path: Path = SPLITS_FILE,
@@ -160,7 +173,7 @@ def load_or_create_splits(
     splits_path = Path(splits_path)
     if splits_path.is_file():
         df = pd.read_csv(splits_path)
-        if not df.empty and Path(df.iloc[0]["filepath"]).exists():
+        if not df.empty and _resolve_split_filepath(str(df.iloc[0]["filepath"])).exists():
             return df
     return create_stratified_splits(dataset_dir=dataset_dir, splits_path=splits_path)
 
@@ -169,10 +182,11 @@ def build_data_augmentation() -> tf.keras.Sequential:
     """Create training-time image augmentation layers."""
     return tf.keras.Sequential(
         [
-            tf.keras.layers.RandomFlip("horizontal"),
-            tf.keras.layers.RandomRotation(0.12),
-            tf.keras.layers.RandomZoom(0.12),
-            tf.keras.layers.RandomContrast(0.1),
+            tf.keras.layers.RandomFlip("horizontal_and_vertical"),
+            tf.keras.layers.RandomRotation(0.15),
+            tf.keras.layers.RandomZoom(0.15),
+            tf.keras.layers.RandomTranslation(0.08, 0.08),
+            tf.keras.layers.RandomContrast(0.15),
         ],
         name="waste_data_augmentation",
     )
@@ -196,14 +210,14 @@ def create_tf_dataset(
 ) -> tf.data.Dataset:
     """Build a performant tf.data.Dataset for train, val, or test split."""
     sub_df = df[df["split"] == split]
-    filepaths = sub_df["filepath"].values
+    filepaths = [str(_resolve_split_filepath(str(p))) for p in sub_df["filepath"].values]
     labels = sub_df["label_idx"].values.astype(np.int32)
 
     ds = tf.data.Dataset.from_tensor_slices((filepaths, labels))
+    ds = ds.map(_decode_and_resize, num_parallel_calls=tf.data.AUTOTUNE)
+    ds = ds.cache()
     if shuffle:
         ds = ds.shuffle(buffer_size=len(sub_df), seed=RANDOM_SEED, reshuffle_each_iteration=True)
-
-    ds = ds.map(_decode_and_resize, num_parallel_calls=tf.data.AUTOTUNE)
     ds = ds.batch(batch_size)
 
     if augment and split == "train":

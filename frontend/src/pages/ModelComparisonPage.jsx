@@ -262,15 +262,18 @@ export function ModelComparisonPage() {
                   <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
                   <Tooltip formatter={(v) => `${v}%`} />
                   <Legend />
-                  {modelKeys.map((key, idx) => (
-                    <Bar
-                      key={key}
-                      dataKey={evalData.models[key].model_name}
-                      fill={idx === 0 ? "#14532D" : "#10B981"}
-                      radius={[6, 6, 0, 0]}
-                      barSize={36}
-                    />
-                  ))}
+                  {modelKeys.map((key, idx) => {
+                    const palette = ["#14532D", "#10B981", "#0D9488"];
+                    return (
+                      <Bar
+                        key={key}
+                        dataKey={evalData.models[key].model_name}
+                        fill={palette[idx % palette.length]}
+                        radius={[6, 6, 0, 0]}
+                        barSize={30}
+                      />
+                    );
+                  })}
                 </BarChart>
               </ResponsiveContainer>
             </div>

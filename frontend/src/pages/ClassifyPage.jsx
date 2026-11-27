@@ -323,6 +323,7 @@ export function ClassifyPage() {
   };
 
   const modelConfigured = Boolean(modelInfo?.model_available);
+  const activeModelMeta = modelInfo?.models?.find((m) => m.id === selectedModel);
 
   return (
     <div className="space-y-6">
@@ -696,13 +697,20 @@ export function ClassifyPage() {
             {/* Model & Region Selection */}
             <div className="mt-5 space-y-3.5 border-t border-[#E2ECE6] pt-4">
               <div>
-                <label
-                  htmlFor={modelSelectId}
-                  className="flex items-center gap-1.5 text-xs font-semibold text-[#17251E]"
-                >
-                  <Cpu className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
-                  Inference Model Architecture
-                </label>
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor={modelSelectId}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[#17251E]"
+                  >
+                    <Cpu className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+                    Inference Model Architecture
+                  </label>
+                  {activeModelMeta?.recommended && (
+                    <span className="rounded-full bg-[#D1FAE5] px-2.5 py-0.5 text-[10px] font-bold text-[#14532D]">
+                      Recommended
+                    </span>
+                  )}
+                </div>
                 <select
                   id={modelSelectId}
                   value={selectedModel}
@@ -711,14 +719,33 @@ export function ClassifyPage() {
                   className="mt-1.5 w-full rounded-xl border border-[#E2ECE6] bg-[#F8FAF9] px-3 py-2 text-sm font-medium text-[#17251E] disabled:opacity-60"
                 >
                   {(modelInfo?.models || [
-                    { id: "mobilenetv2", name: "MobileNetV2 (Transfer Learning)", available: false },
-                    { id: "custom_cnn", name: "Custom CNN", available: false },
-                  ]).map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name} {m.available ? "(Ready)" : "(Not Trained)"}
-                    </option>
-                  ))}
+                    { id: "mobilenetv2", name: "MobileNetV2 (Transfer Learning)", available: false, recommended: true },
+                    { id: "custom_cnn", name: "Custom CNN (Baseline)", available: false },
+                    { id: "custom_cnn_improved", name: "Custom CNN (Improved)", available: false },
+                  ]).map((m) => {
+                    const accLabel =
+                      typeof m.accuracy_percent === "number" ? ` — ${m.accuracy_percent}% Acc` : "";
+                    const recLabel = m.recommended ? " · Recommended" : "";
+                    const statusLabel = m.available ? "(Ready)" : "(Not Available)";
+                    return (
+                      <option key={m.id} value={m.id} disabled={!m.available}>
+                        {m.name}
+                        {accLabel}
+                        {recLabel} {statusLabel}
+                      </option>
+                    );
+                  })}
                 </select>
+                {activeModelMeta && (
+                  <p className="mt-1.5 text-[11px] text-slate-500">
+                    {activeModelMeta.description}
+                    {typeof activeModelMeta.accuracy_percent === "number" && (
+                      <span className="ml-1 font-semibold text-[#14532D]">
+                        ({activeModelMeta.accuracy_percent}% test accuracy)
+                      </span>
+                    )}
+                  </p>
+                )}
               </div>
 
               <div>

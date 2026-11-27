@@ -25,12 +25,25 @@ class WastePredictor:
         self._cache: dict[str, dict[str, Any]] = {}
         self._lock = threading.Lock()
 
-    def get_available_models(self) -> list[dict[str, Any]]:
-        """Inspect saved_models directory and report exact availability of each model."""
+    def get_available_models(self, verify_load: bool = True) -> list[dict[str, Any]]:
+        """Inspect saved_models directory, verify loadability, and report availability."""
         models_info = []
         for model_id, meta in MODEL_REGISTRY.items():
             path = resolve_model_file(model_id, self.saved_models_dir)
             size_mb = round(path.stat().st_size / (1024 * 1024), 2) if path else None
+            loadable = False
+            if path is not None:
+                if model_id in self._cache:
+                    loadable = True
+                elif verify_load:
+                    try:
+                        self.load_model(model_id)
+                        loadable = True
+                    except Exception:
+                        loadable = False
+                else:
+                    loadable = True
+
             models_info.append(
                 {
                     "id": model_id,
@@ -38,7 +51,8 @@ class WastePredictor:
                     "description": meta["description"],
                     "preprocessing": meta["preprocessing"],
                     "expected_file": meta["filename"],
-                    "available": path is not None,
+                    "available": loadable,
+                    "status": "Ready" if loadable else "Not Available",
                     "loaded": model_id in self._cache,
                     "size_mb": size_mb,
                 }

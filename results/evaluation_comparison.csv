@@ -1,3 +1,4 @@
 model_id,model_name,test_samples,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,training_time_sec,avg_inference_time_ms,model_size_mb,total_parameters
-mobilenetv2,MobileNetV2 (Transfer Learning),380,0.8579,0.8464,0.8415,0.842,0.8631,0.8579,0.8586,564.53,56.73,25.11,2422726
-custom_cnn,Custom CNN,380,0.2526,0.081,0.1887,0.1129,0.1073,0.2526,0.15,,53.36,4.93,423526
+mobilenetv2,MobileNetV2 (Transfer Learning),380,0.8579,0.8464,0.8415,0.842,0.8631,0.8579,0.8586,564.53,39.94,25.11,2422726
+custom_cnn,Custom CNN (Baseline),380,0.5289,0.4879,0.4892,0.4708,0.5157,0.5289,0.5028,353.72,42.96,1.02,81478
+custom_cnn_improved,Custom CNN (Improved),380,0.7526,0.7481,0.751,0.7466,0.7606,0.7526,0.7539,2073.57,39.94,2.75,228486

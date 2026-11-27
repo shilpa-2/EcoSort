@@ -47,6 +47,7 @@ def create_app(config_overrides: dict | None = None) -> Flask:
     ml_service = MLService(
         saved_models_dir=app.config["SAVED_MODELS_DIR"],
         default_model=app.config["DEFAULT_MODEL"],
+        results_dir=app.config["RESULTS_DIR"],
     )
     recommendation_service = RecommendationService(
         region=app.config["DISPOSAL_RULES_REGION"]

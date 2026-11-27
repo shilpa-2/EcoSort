@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 from pathlib import Path
 from typing import Any, Optional
@@ -9,7 +10,7 @@ from typing import Any, Optional
 import cv2
 import numpy as np
 
-from ml.config import CLASS_NAMES, MODEL_REGISTRY
+from ml.config import CLASS_NAMES, MODEL_REGISTRY, RESULTS_DIR
 from ml.gradcam.gradcam import generate_gradcam
 from ml.prediction.predictor import ModelNotConfiguredError, WastePredictor
 
@@ -17,12 +18,53 @@ from ml.prediction.predictor import ModelNotConfiguredError, WastePredictor
 class MLService:
     """Manages CNN inference, Grad-CAM generation, and explicit simulated demo previews."""
 
-    def __init__(self, saved_models_dir: Path, default_model: str = "mobilenetv2") -> None:
+    def __init__(
+        self,
+        saved_models_dir: Path,
+        default_model: str = "mobilenetv2",
+        results_dir: Path = RESULTS_DIR,
+    ) -> None:
         self.predictor = WastePredictor(saved_models_dir=saved_models_dir)
         self.default_model = default_model
+        self.results_dir = Path(results_dir)
+
+    def _load_measured_metrics(self) -> dict[str, Any]:
+        summary_path = self.results_dir / "evaluation_summary.json"
+        if not summary_path.is_file():
+            return {}
+        try:
+            data = json.loads(summary_path.read_text())
+            return data.get("models", {})
+        except Exception:
+            return {}
 
     def get_model_info(self) -> dict[str, Any]:
-        models = self.predictor.get_available_models()
+        models = self.predictor.get_available_models(verify_load=True)
+        measured = self._load_measured_metrics()
+
+        best_acc = -1.0
+        best_model_id = None
+        for m in models:
+            ev = measured.get(m["id"], {})
+            acc = ev.get("accuracy")
+            m["accuracy"] = acc
+            m["accuracy_percent"] = round(acc * 100.0, 2) if isinstance(acc, (int, float)) else None
+            m["precision_macro"] = ev.get("precision_macro")
+            m["recall_macro"] = ev.get("recall_macro")
+            m["f1_macro"] = ev.get("f1_macro")
+            m["avg_inference_time_ms"] = ev.get("avg_inference_time_ms")
+            m["test_samples"] = ev.get("test_samples")
+            m["recommended"] = False
+            if m["available"] and isinstance(acc, (int, float)) and acc > best_acc:
+                best_acc = acc
+                best_model_id = m["id"]
+
+        if best_model_id is None and any(m["available"] and m["id"] == "mobilenetv2" for m in models):
+            best_model_id = "mobilenetv2"
+        for m in models:
+            if m["id"] == best_model_id:
+                m["recommended"] = True
+
         available_ids = [m["id"] for m in models if m["available"]]
         active_default = (
             self.default_model

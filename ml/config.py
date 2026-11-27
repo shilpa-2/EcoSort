@@ -36,10 +36,18 @@ MODEL_REGISTRY = {
     },
     "custom_cnn": {
         "id": "custom_cnn",
-        "name": "Custom CNN",
+        "name": "Custom CNN (Baseline)",
         "filename": "custom_cnn_waste.keras",
         "legacy_filenames": ["custom_cnn_waste.h5", "custom_cnn.keras", "custom_cnn.h5"],
         "preprocessing": "rescale",
-        "description": "Custom 4-block Convolutional Neural Network trained from scratch on 224x224 waste images.",
+        "description": "Original 4-block Convolutional Neural Network baseline trained from scratch on 224x224 waste images.",
+    },
+    "custom_cnn_improved": {
+        "id": "custom_cnn_improved",
+        "name": "Custom CNN (Improved)",
+        "filename": "custom_cnn_improved.keras",
+        "legacy_filenames": [],
+        "preprocessing": "rescale",
+        "description": "Lightweight 5-block depthwise-separable CNN with BatchNorm, L2 regularization, and balanced class weights.",
     },
 }

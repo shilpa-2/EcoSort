@@ -1,5 +1,5 @@
 {
-  "evaluated_at": "2026-11-26T09:16:38.348228+00:00",
+  "evaluated_at": "2026-11-27T12:31:33.069875+00:00",
   "dataset_source": "TrashNet",
   "class_names": [
     "Cardboard",
@@ -25,8 +25,8 @@
       "f1_weighted": 0.8586,
       "training_time_sec": 564.53,
       "epochs_completed": 12,
-      "avg_inference_time_ms": 56.73,
-      "batch_eval_time_sec": 8.03,
+      "avg_inference_time_ms": 39.94,
+      "batch_eval_time_sec": 4.619,
       "model_size_mb": 25.11,
       "total_parameters": 2422726,
       "confusion_matrix": [
@@ -212,118 +212,515 @@
     },
     "custom_cnn": {
       "model_id": "custom_cnn",
-      "model_name": "Custom CNN",
+      "model_name": "Custom CNN (Baseline)",
       "model_file": "custom_cnn_waste.keras",
       "preprocessing": "rescale",
       "test_samples": 380,
-      "accuracy": 0.2526,
-      "precision_macro": 0.081,
-      "recall_macro": 0.1887,
-      "f1_macro": 0.1129,
-      "precision_weighted": 0.1073,
-      "recall_weighted": 0.2526,
-      "f1_weighted": 0.15,
-      "training_time_sec": null,
-      "epochs_completed": null,
-      "avg_inference_time_ms": 53.36,
-      "batch_eval_time_sec": 6.661,
-      "model_size_mb": 4.93,
-      "total_parameters": 423526,
+      "accuracy": 0.5289,
+      "precision_macro": 0.4879,
+      "recall_macro": 0.4892,
+      "f1_macro": 0.4708,
+      "precision_weighted": 0.5157,
+      "recall_weighted": 0.5289,
+      "f1_weighted": 0.5028,
+      "training_time_sec": 353.72,
+      "epochs_completed": 15,
+      "avg_inference_time_ms": 42.96,
+      "batch_eval_time_sec": 0.864,
+      "model_size_mb": 1.02,
+      "total_parameters": 81478,
       "confusion_matrix": [
         [
-          0,
-          47,
-          0,
-          13,
-          0,
-          0
-        ],
-        [
-          0,
-          28,
-          0,
-          48,
-          0,
-          0
-        ],
-        [
-          0,
-          22,
-          0,
-          37,
+          40,
+          4,
+          7,
+          3,
           2,
+          4
+        ],
+        [
+          13,
+          13,
+          18,
+          11,
+          20,
           1
         ],
         [
-          0,
-          21,
-          0,
-          68,
-          0,
-          0
-        ],
-        [
-          0,
-          17,
-          0,
-          56,
-          0,
-          0
-        ],
-        [
-          0,
           11,
-          0,
-          9,
-          0,
+          3,
+          24,
+          14,
+          8,
+          2
+        ],
+        [
+          8,
+          1,
+          5,
+          69,
+          6,
           0
+        ],
+        [
+          5,
+          4,
+          6,
+          6,
+          50,
+          2
+        ],
+        [
+          3,
+          2,
+          5,
+          4,
+          1,
+          5
         ]
       ],
       "per_class_metrics": [
         {
           "category": "Cardboard",
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1_score": 0.0,
+          "precision": 0.5,
+          "recall": 0.6667,
+          "f1_score": 0.5714,
           "support": 60
         },
         {
           "category": "Glass",
-          "precision": 0.1918,
-          "recall": 0.3684,
-          "f1_score": 0.2523,
+          "precision": 0.4815,
+          "recall": 0.1711,
+          "f1_score": 0.2524,
           "support": 76
         },
         {
           "category": "Metal",
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1_score": 0.0,
+          "precision": 0.3692,
+          "recall": 0.3871,
+          "f1_score": 0.378,
           "support": 62
         },
         {
           "category": "Paper",
-          "precision": 0.2944,
-          "recall": 0.764,
-          "f1_score": 0.425,
+          "precision": 0.6449,
+          "recall": 0.7753,
+          "f1_score": 0.7041,
           "support": 89
         },
         {
           "category": "Plastic",
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1_score": 0.0,
+          "precision": 0.5747,
+          "recall": 0.6849,
+          "f1_score": 0.625,
           "support": 73
         },
         {
           "category": "Trash",
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1_score": 0.0,
+          "precision": 0.3571,
+          "recall": 0.25,
+          "f1_score": 0.2941,
           "support": 20
         }
       ],
-      "training_curves": []
+      "training_curves": [
+        {
+          "epoch": 1,
+          "accuracy": 0.3965,
+          "val_accuracy": 0.0554,
+          "loss": 1.5407,
+          "val_loss": 1.7981
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.4712,
+          "val_accuracy": 0.1979,
+          "loss": 1.3135,
+          "val_loss": 1.8068
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.5192,
+          "val_accuracy": 0.0554,
+          "loss": 1.228,
+          "val_loss": 1.856
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.5243,
+          "val_accuracy": 0.1979,
+          "loss": 1.2082,
+          "val_loss": 1.8857
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.5441,
+          "val_accuracy": 0.058,
+          "loss": 1.1891,
+          "val_loss": 1.9273
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.5905,
+          "val_accuracy": 0.0607,
+          "loss": 1.0883,
+          "val_loss": 1.9963
+        },
+        {
+          "epoch": 7,
+          "accuracy": 0.5984,
+          "val_accuracy": 0.285,
+          "loss": 1.0517,
+          "val_loss": 1.7009
+        },
+        {
+          "epoch": 8,
+          "accuracy": 0.6131,
+          "val_accuracy": 0.3325,
+          "loss": 1.0063,
+          "val_loss": 1.7355
+        },
+        {
+          "epoch": 9,
+          "accuracy": 0.6346,
+          "val_accuracy": 0.4644,
+          "loss": 0.9938,
+          "val_loss": 1.4487
+        },
+        {
+          "epoch": 10,
+          "accuracy": 0.6199,
+          "val_accuracy": 0.2454,
+          "loss": 0.9796,
+          "val_loss": 1.693
+        },
+        {
+          "epoch": 11,
+          "accuracy": 0.6437,
+          "val_accuracy": 0.5119,
+          "loss": 0.954,
+          "val_loss": 1.2565
+        },
+        {
+          "epoch": 12,
+          "accuracy": 0.6318,
+          "val_accuracy": 0.438,
+          "loss": 0.982,
+          "val_loss": 2.2129
+        },
+        {
+          "epoch": 13,
+          "accuracy": 0.6521,
+          "val_accuracy": 0.4142,
+          "loss": 0.9489,
+          "val_loss": 1.9295
+        },
+        {
+          "epoch": 14,
+          "accuracy": 0.6731,
+          "val_accuracy": 0.4908,
+          "loss": 0.9007,
+          "val_loss": 1.778
+        },
+        {
+          "epoch": 15,
+          "accuracy": 0.6686,
+          "val_accuracy": 0.5567,
+          "loss": 0.8774,
+          "val_loss": 1.112
+        }
+      ]
+    },
+    "custom_cnn_improved": {
+      "model_id": "custom_cnn_improved",
+      "model_name": "Custom CNN (Improved)",
+      "model_file": "custom_cnn_improved.keras",
+      "preprocessing": "rescale",
+      "test_samples": 380,
+      "accuracy": 0.7526,
+      "precision_macro": 0.7481,
+      "recall_macro": 0.751,
+      "f1_macro": 0.7466,
+      "precision_weighted": 0.7606,
+      "recall_weighted": 0.7526,
+      "f1_weighted": 0.7539,
+      "training_time_sec": 2073.57,
+      "epochs_completed": 25,
+      "avg_inference_time_ms": 39.94,
+      "batch_eval_time_sec": 3.166,
+      "model_size_mb": 2.75,
+      "total_parameters": 228486,
+      "confusion_matrix": [
+        [
+          51,
+          1,
+          4,
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          55,
+          10,
+          3,
+          6,
+          1
+        ],
+        [
+          0,
+          7,
+          44,
+          6,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          4,
+          75,
+          6,
+          3
+        ],
+        [
+          2,
+          11,
+          10,
+          3,
+          46,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          15
+        ]
+      ],
+      "per_class_metrics": [
+        {
+          "category": "Cardboard",
+          "precision": 0.9444,
+          "recall": 0.85,
+          "f1_score": 0.8947,
+          "support": 60
+        },
+        {
+          "category": "Glass",
+          "precision": 0.7333,
+          "recall": 0.7237,
+          "f1_score": 0.7285,
+          "support": 76
+        },
+        {
+          "category": "Metal",
+          "precision": 0.6027,
+          "recall": 0.7097,
+          "f1_score": 0.6519,
+          "support": 62
+        },
+        {
+          "category": "Paper",
+          "precision": 0.7895,
+          "recall": 0.8427,
+          "f1_score": 0.8152,
+          "support": 89
+        },
+        {
+          "category": "Plastic",
+          "precision": 0.7667,
+          "recall": 0.6301,
+          "f1_score": 0.6917,
+          "support": 73
+        },
+        {
+          "category": "Trash",
+          "precision": 0.6522,
+          "recall": 0.75,
+          "f1_score": 0.6977,
+          "support": 20
+        }
+      ],
+      "training_curves": [
+        {
+          "epoch": 1,
+          "accuracy": 0.4123,
+          "val_accuracy": 0.409,
+          "loss": 1.6516,
+          "val_loss": 1.639
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.4915,
+          "val_accuracy": 0.3615,
+          "loss": 1.4464,
+          "val_loss": 1.7628
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.5226,
+          "val_accuracy": 0.5699,
+          "loss": 1.3605,
+          "val_loss": 1.3466
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.5537,
+          "val_accuracy": 0.5462,
+          "loss": 1.3403,
+          "val_loss": 1.5064
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.5617,
+          "val_accuracy": 0.6095,
+          "loss": 1.283,
+          "val_loss": 1.2275
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.6058,
+          "val_accuracy": 0.6148,
+          "loss": 1.2265,
+          "val_loss": 1.1766
+        },
+        {
+          "epoch": 7,
+          "accuracy": 0.6216,
+          "val_accuracy": 0.6491,
+          "loss": 1.1731,
+          "val_loss": 1.1076
+        },
+        {
+          "epoch": 8,
+          "accuracy": 0.6227,
+          "val_accuracy": 0.5409,
+          "loss": 1.1387,
+          "val_loss": 1.5422
+        },
+        {
+          "epoch": 9,
+          "accuracy": 0.6454,
+          "val_accuracy": 0.5251,
+          "loss": 1.134,
+          "val_loss": 1.6615
+        },
+        {
+          "epoch": 10,
+          "accuracy": 0.6606,
+          "val_accuracy": 0.6755,
+          "loss": 1.0756,
+          "val_loss": 1.0473
+        },
+        {
+          "epoch": 11,
+          "accuracy": 0.6572,
+          "val_accuracy": 0.6728,
+          "loss": 1.0792,
+          "val_loss": 1.0615
+        },
+        {
+          "epoch": 12,
+          "accuracy": 0.6567,
+          "val_accuracy": 0.6095,
+          "loss": 1.0607,
+          "val_loss": 1.1281
+        },
+        {
+          "epoch": 13,
+          "accuracy": 0.6793,
+          "val_accuracy": 0.3958,
+          "loss": 1.0117,
+          "val_loss": 2.2558
+        },
+        {
+          "epoch": 14,
+          "accuracy": 0.6946,
+          "val_accuracy": 0.5066,
+          "loss": 0.9626,
+          "val_loss": 1.4179
+        },
+        {
+          "epoch": 15,
+          "accuracy": 0.7155,
+          "val_accuracy": 0.7441,
+          "loss": 0.9046,
+          "val_loss": 0.8298
+        },
+        {
+          "epoch": 16,
+          "accuracy": 0.763,
+          "val_accuracy": 0.7098,
+          "loss": 0.83,
+          "val_loss": 0.91
+        },
+        {
+          "epoch": 17,
+          "accuracy": 0.7376,
+          "val_accuracy": 0.6517,
+          "loss": 0.8404,
+          "val_loss": 1.0238
+        },
+        {
+          "epoch": 18,
+          "accuracy": 0.7489,
+          "val_accuracy": 0.7361,
+          "loss": 0.8205,
+          "val_loss": 0.9243
+        },
+        {
+          "epoch": 19,
+          "accuracy": 0.7574,
+          "val_accuracy": 0.715,
+          "loss": 0.8056,
+          "val_loss": 0.9711
+        },
+        {
+          "epoch": 20,
+          "accuracy": 0.7755,
+          "val_accuracy": 0.7599,
+          "loss": 0.7343,
+          "val_loss": 0.7755
+        },
+        {
+          "epoch": 21,
+          "accuracy": 0.7783,
+          "val_accuracy": 0.7757,
+          "loss": 0.7044,
+          "val_loss": 0.7725
+        },
+        {
+          "epoch": 22,
+          "accuracy": 0.7862,
+          "val_accuracy": 0.7731,
+          "loss": 0.7374,
+          "val_loss": 0.7462
+        },
+        {
+          "epoch": 23,
+          "accuracy": 0.7986,
+          "val_accuracy": 0.7757,
+          "loss": 0.6876,
+          "val_loss": 0.7227
+        },
+        {
+          "epoch": 24,
+          "accuracy": 0.7969,
+          "val_accuracy": 0.7968,
+          "loss": 0.6677,
+          "val_loss": 0.6555
+        },
+        {
+          "epoch": 25,
+          "accuracy": 0.7885,
+          "val_accuracy": 0.8021,
+          "loss": 0.6996,
+          "val_loss": 0.6476
+        }
+      ]
     }
   }
 }

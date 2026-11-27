@@ -8,8 +8,10 @@ from typing import Any, Optional
 
 ALLOWED_PLOT_FILES = {
     "confusion_matrix_custom_cnn.png",
+    "confusion_matrix_custom_cnn_improved.png",
     "confusion_matrix_mobilenetv2.png",
     "training_curves_custom_cnn.png",
+    "training_curves_custom_cnn_improved.png",
     "training_curves_mobilenetv2.png",
 }
 
